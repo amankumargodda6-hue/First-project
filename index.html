@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b0b14">
+<title>WaveFlow - Music for everyone</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="bg"></div><div id="bgShade"></div>
+
+<!-- ============ AUTH ============ -->
+<section id="authView" class="auth">
+  <div class="auth-art">
+    <h1>🎵 WaveFlow</h1>
+    <p>Millions of songs. Your playlists. Your vibe.</p>
+    <div class="orbs"><i></i><i></i><i></i></div>
+  </div>
+  <form id="authForm" class="glass auth-card" autocomplete="on">
+    <div class="tabs"><button type="button" data-tab="login" class="on">Log in</button><button type="button" data-tab="signup">Sign up</button></div>
+    <div id="modeBanner" class="banner hidden"></div>
+    <input id="aName" type="text" placeholder="Display name" class="signup-only hidden" autocomplete="name">
+    <input id="aEmail" type="email" placeholder="Email address" required autocomplete="email">
+    <div class="pw"><input id="aPass" type="password" placeholder="Password (min 6 characters)" required minlength="6" autocomplete="current-password"><button type="button" id="pwToggle" class="icon-btn" aria-label="Show password">👁</button></div>
+    <button id="aSubmit" class="primary" type="submit">Log in</button>
+    <button id="aGoogle" type="button" class="ghost">Continue with Google</button>
+    <button id="aReset" type="button" class="link">Forgot password?</button>
+    <p id="aMsg" class="msg" role="alert"></p>
+  </form>
+</section>
+
+<!-- ============ APP ============ -->
+<div id="appView" class="app hidden">
+  <aside class="side glass">
+    <div class="logo">🎵 WaveFlow</div>
+    <nav id="nav">
+      <a href="#home" data-r="home">🏠 <span>Home</span></a>
+      <a href="#search" data-r="search">🔎 <span>Search</span></a>
+      <a href="#library" data-r="library">📚 <span>Your Library</span></a>
+      <a href="#dashboard" data-r="dashboard">📊 <span>Dashboard</span></a>
+      <a href="#developer" data-r="developer">🛠 <span>Developer</span></a>
+      <a href="#settings" data-r="settings">⚙️ <span>Settings</span></a>
+    </nav>
+    <div class="side-user"><div id="avatar" class="avatar">?</div><div><b id="uName">-</b><small id="uMail" class="muted"></small></div></div>
+  </aside>
+
+  <main class="main">
+    <header class="top glass">
+      <input id="q" type="search" placeholder="What do you want to listen to?">
+      <select id="srcSel" title="Music source">
+        <option value="itunes">Source: iTunes (30s previews)</option>
+        <option value="jamendo">Source: Jamendo (full songs)</option>
+        <option value="both">Source: Both</option>
+      </select>
+    </header>
+    <div id="verifyBar" class="banner hidden"></div>
+    <div id="view" class="view"></div>
+  </main>
+</div>
+
+<!-- ============ PLAYER ============ -->
+<footer id="player" class="player glass hidden">
+  <div class="p-left" id="openNow">
+    <img id="pCover" class="p-cover" alt="">
+    <div class="p-info"><b id="pTitle">-</b><small id="pArtist" class="muted">-</small></div>
+    <button id="pLike" class="icon-btn" title="Like">♡</button>
+  </div>
+  <div class="p-mid">
+    <div class="p-ctrl">
+      <button id="shuf" class="icon-btn" title="Shuffle">🔀</button>
+      <button id="prev" class="icon-btn">⏮</button>
+      <button id="play" class="play-btn">▶</button>
+      <button id="next" class="icon-btn">⏭</button>
+      <button id="rep" class="icon-btn" title="Repeat">🔁</button>
+    </div>
+    <div class="p-seek"><small id="tCur">0:00</small><input id="seek" type="range" min="0" max="1000" value="0"><small id="tDur">0:00</small></div>
+  </div>
+  <div class="p-right">
+    <div class="eq" id="eq"><i></i><i></i><i></i><i></i></div>
+    <input id="vol" type="range" min="0" max="1" step="0.01" value="0.8" title="Volume">
+  </div>
+  <audio id="audio" preload="auto"></audio>
+</footer>
+
+<!-- ============ NOW PLAYING OVERLAY ============ -->
+<div id="now" class="now hidden">
+  <button id="closeNow" class="icon-btn close">✕</button>
+  <canvas id="viz"></canvas>
+  <div class="vinyl"><img id="nCover" alt=""></div>
+  <h2 id="nTitle"></h2><p id="nArtist" class="muted"></p>
+</div>
+
+<div id="modal" class="modal hidden"><div class="glass modal-box" id="modalBox"></div></div>
+<div id="toast" class="toast"></div>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
